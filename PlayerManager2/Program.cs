@@ -151,15 +151,13 @@ namespace PlayerManager1 // >>> Change to PlayerManager2 for exercise 4 <<< //
         /// </returns>
         private IEnumerable<Player> GetPlayersWithScoreGreaterThan(int minScore)
         {
-            List<Player> playersWithScoreGreaterThan = new List<Player>();
             foreach (Player player in playerList)
             {
                 if (player.Score > minScore)
                 {
-                    playersWithScoreGreaterThan.Add(player);
+                    yield return player;
                 }
             }
-            return playersWithScoreGreaterThan;
         }
     }
 }
