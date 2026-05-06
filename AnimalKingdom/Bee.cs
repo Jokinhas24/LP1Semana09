@@ -7,6 +7,10 @@ namespace AnimalKingdom
 {
     public class Bee : Animal, ICanFly
     {
-        int NumberOfWings = 2;
+        public int NumberOfWings => 2;
+        public override string Sound()
+        {
+            return base.Sound() + "Bzzz!";
+        }
     }
 }

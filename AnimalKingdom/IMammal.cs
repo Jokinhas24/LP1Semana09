@@ -7,6 +7,6 @@ namespace AnimalKingdom
 {
     public interface IMammal
     {
-        int NumberOfNippler {get; }
+        public int NumberOfNipples {get; }
     }
 }
