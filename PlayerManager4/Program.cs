@@ -1,7 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 
-namespace PlayerManager1 // >>> Change to PlayerManager2 for exercise 4 <<< //
+namespace PlayerManager4
 {
     /// <summary>
     /// The player listing program.
@@ -33,7 +34,10 @@ namespace PlayerManager1 // >>> Change to PlayerManager2 for exercise 4 <<< //
             // initialization syntax
             playerList = new List<Player>() {
                 new Player("Best player ever", 100),
-                new Player("An even better player", 500)
+                new Player("An even better player", 500),
+                new Player("Freddy", 125),
+                new Player("Chica", 200),
+                new Player("Daniel", 150)
             };
         }
 
@@ -44,6 +48,8 @@ namespace PlayerManager1 // >>> Change to PlayerManager2 for exercise 4 <<< //
         {
             // We keep the user's option here
             string option;
+
+            Console.WriteLine("\n>>>> Welcome to Jokinhas24's Player Manager! <<<<\n");
 
             // Main program loop
             do
@@ -65,17 +71,20 @@ namespace PlayerManager1 // >>> Change to PlayerManager2 for exercise 4 <<< //
                         ListPlayersWithScoreGreaterThan();
                         break;
                     case "4":
-                        Console.WriteLine("Bye!");
+                        Console.WriteLine("\nQuitting...");
                         break;
                     default:
                         Console.Error.WriteLine("\n>>> Unknown option! <<<\n");
                         break;
                 }
 
-                // Wait for user to press a key...
-                Console.Write("\nPress any key to continue...");
-                Console.ReadKey(true);
-                Console.WriteLine("\n");
+                // Wait for user to press a key...  
+                if (option != "4")
+                {
+                    Console.Write("\nPress any key to continue...");
+                    Console.ReadKey(true);
+                    Console.WriteLine("\n");
+                }
 
                 // Loop keeps going until players choses to quit (option 4)
             } while (option != "4");
@@ -86,9 +95,12 @@ namespace PlayerManager1 // >>> Change to PlayerManager2 for exercise 4 <<< //
         /// </summary>
         private void ShowMenu()
         {
-            // /////////////////// //
-            // COMPLETE ME PLEASE! //
-            // /////////////////// //
+            Console.WriteLine("Choose one:\n");
+            Console.WriteLine("Press '1' to Insert a new Player;");
+            Console.WriteLine("Press '2' to List all Players;");
+            Console.WriteLine("Press '3' to Show Players with scores higher than...;");
+            Console.WriteLine("Press '4' to Quit.\n");
+            Console.Write("Your option: ");
         }
 
         /// <summary>
@@ -96,9 +108,13 @@ namespace PlayerManager1 // >>> Change to PlayerManager2 for exercise 4 <<< //
         /// </summary>
         private void InsertPlayer()
         {
-            // /////////////////// //
-            // COMPLETE ME PLEASE! //
-            // /////////////////// //
+            Console.Write("\nInsert that Player's name: ");
+            string name = Console.ReadLine();
+            Console.Write("Insert that Player's score: ");
+            int score = int.Parse(Console.ReadLine());
+
+            playerList.Add(new Player(name, score));
+            Console.WriteLine("\nInserting New Player...");
         }
 
         /// <summary>
@@ -112,9 +128,34 @@ namespace PlayerManager1 // >>> Change to PlayerManager2 for exercise 4 <<< //
         /// </param>
         private static void ListPlayers(IEnumerable<Player> playersToList)
         {
-            // /////////////////// //
-            // COMPLETE ME PLEASE! //
-            // /////////////////// //
+            Console.WriteLine("\nDo you wish to order by alphabetic order?");
+            Console.WriteLine("IF so Press '1' for ascending or '2' for descending: ");
+            Console.WriteLine("(Leave empty to order by score)");
+            Console.Write("\nYour option: ");
+            string option = Console.ReadLine();
+
+            var list = playersToList.ToList();
+
+            if (option == "1")
+            {
+                IComparer<Player> comp = new CompareByName(true);
+                list.Sort(comp);
+            }
+            else if (option == "2")
+            {
+                IComparer<Player> comp = new CompareByName(false);
+                list.Sort(comp);
+            }
+            else
+            {
+                list.Sort();
+            }
+
+            Console.WriteLine("\nListing Players...\n");
+            foreach (Player p in list)
+            {
+                Console.WriteLine($"- Name: {p.Name} --> Score: {p.Score}");
+            }
         }
 
         /// <summary>
@@ -122,9 +163,10 @@ namespace PlayerManager1 // >>> Change to PlayerManager2 for exercise 4 <<< //
         /// </summary>
         private void ListPlayersWithScoreGreaterThan()
         {
-            // /////////////////// //
-            // COMPLETE ME PLEASE! //
-            // /////////////////// //
+            Console.Write("\n...higher than: ");
+            int minScore = int.Parse(Console.ReadLine());
+
+            ListPlayers(GetPlayersWithScoreGreaterThan(minScore));
         }
 
         /// <summary>
@@ -136,9 +178,13 @@ namespace PlayerManager1 // >>> Change to PlayerManager2 for exercise 4 <<< //
         /// </returns>
         private IEnumerable<Player> GetPlayersWithScoreGreaterThan(int minScore)
         {
-            // /////////////////// //
-            // COMPLETE ME PLEASE! //
-            // /////////////////// //
+            foreach (Player player in playerList)
+            {
+                if (player.Score > minScore)
+                {
+                    yield return player;
+                }
+            }
         }
     }
 }
